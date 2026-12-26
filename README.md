@@ -1,21 +1,20 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="art/hero-mobile.svg">
-  <img src="art/hero.svg" width="860" alt="SherlockAI. 1900'lerin başındaki İstanbul'da geçen, yapay zekâ destekli bir dedektif oyunu. Sahne ışığı altında, büyüteciyle bakan şapkalı bir dedektif.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/hero-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg">
+    <img src="art/hero-light.svg" width="860" alt="SherlockAI. 1900&#x27;lerin başındaki İstanbul&#x27;da geçen, yapay zekâ destekli bir dedektif oyunu. Büyüteciyle bakan şapkalı bir dedektif.">
 </picture>
 
 # SherlockAI
 
 Tarayıcıda oynanan Türkçe bir dedektif oyunu. Odaları ararsın, dört şüpheliyi kendi sorularınla sorgularsın ve tek bir suçlama hakkın olur. Vakaları ve cevapları yapay zekâ yazar. Model kurulu değilse oyun, içindeki hazır vakayla yine oynanır.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="art/acilis-mobile.svg">
-  <img src="art/acilis.svg" width="860" alt="Oyunun açılış ekranı: yağmurlu gecede bir köşk ve Her yalan bir iz bırakır yazısı">
-</picture>
+<img src="art/shots/acilis.jpg" width="860" alt="Oyunun açılış ekranı: yağmurlu gecede bir köşk ve Her yalan bir iz bırakır yazısı">
 
 ## Nasıl oynanır?
 
-<img src="art/mekanlar.svg" width="424" alt="Olay yerleri ekranı: Kilitli Çalışma Odası ve Kış Bahçesi"> <img src="art/supheliler.svg" width="424" alt="Şüpheliler ekranı: Leyla Hanım, Cemil Bey, Rauf Efendi ve Sabiha Hanım">
-<img src="art/sorgu.svg" width="424" alt="Sorgu odası: oyuncu Cemil Bey'e cinayet saatinde nerede olduğunu soruyor"> <img src="art/zihin.svg" width="424" alt="Zihin Odası: yapay zekâ yardımcıya kanıtlar arasındaki çelişki soruluyor">
+<img src="art/shots/mekanlar.jpg" width="424" alt="Olay yerleri ekranı: Kilitli Çalışma Odası ve Kış Bahçesi"> <img src="art/shots/supheliler.jpg" width="424" alt="Şüpheliler ekranı: Leyla Hanım, Cemil Bey, Rauf Efendi ve Sabiha Hanım">
+<img src="art/shots/sorgu.jpg" width="424" alt="Sorgu odası: oyuncu Cemil Bey&#x27;e cinayet saatinde nerede olduğunu soruyor"> <img src="art/shots/zihin.jpg" width="424" alt="Zihin Odası: yapay zekâ yardımcıya kanıtlar arasındaki çelişki soruluyor">
 
 Hazır olduğunda son suçlamayı yaparsın. Doğru da olsa yanlış da olsa dosya kapanır.
 
@@ -95,8 +94,10 @@ ollama pull qwen3:1.7b
 ## Nasıl çalışır?
 
 <picture>
-  <source media="(max-width: 600px)" srcset="art/akis-mobile.svg">
-  <img src="art/akis.svg" width="860" alt="Akış: tarayıcı, API ve oyun kurallarından geçen istek yapay zekâ katmanına gelir. Katman bilgi tabanından kısa metinler alır, önce Ollama'yı, sonra Gemini'yi dener, ikisi de yoksa hazır vakayı kullanır.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/akis-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/akis-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/akis-dark.svg">
+    <img src="art/akis-light.svg" width="860" alt="Akış: tarayıcı, API ve oyun kurallarından geçen istek yapay zekâ katmanına gelir. Katman bilgi tabanından kısa metinler alır, önce Ollama&#x27;yı, sonra Gemini&#x27;yi dener, ikisi de yoksa hazır vakayı kullanır.">
 </picture>
 
 - **Katil sunucuda saklı kalır.** Çözüm, son suçlamadan önce tarayıcıya gönderilmez.
