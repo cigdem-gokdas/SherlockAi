@@ -101,7 +101,7 @@ ollama pull qwen3:1.7b
 
 - **Katil sunucuda saklı kalır.** Çözüm, son suçlamadan önce tarayıcıya gönderilmez.
 - **Modelin yazdığı vaka denetlenir.** Dört şüpheli, tek katil, dört mekân ve 6 ile 10 arası kanıt yoksa model bir kez düzeltmeye çalışır. Yine olmazsa hazır vaka açılır.
-- **Bilgi tabanı yereldir.** `data/` içindeki metinler 191 parçaya bölünür, soruya en yakın dördü modele verilir. Yeni bir `.txt` eklemek için dosyayı oraya koyup oyunu yeniden başlat.
+- **Bilgi tabanı yereldir.** `data/` içindeki metinler 185 parçaya bölünür, soruya en yakın dördü modele verilir. Yeni bir `.txt` eklemek için dosyayı oraya koyup oyunu yeniden başlat.
 
 ## Teknolojiler
 
@@ -144,4 +144,4 @@ Beş test birkaç saniyede biter. Sunucu açıkken API belgesi <http://127.0.0.1
 
 [Apache 2.0](LICENSE). Kodu kullanabilir, değiştirebilir ve paylaşabilirsin.
 
-`data/agatha_metinleri.txt` ve `data/sherlock_metinleri.txt` bu lisansın dışındadır, çünkü telif durumları netleşmedi. Projeyi yeniden yayımlayacaksan onların yerine kendi metinlerini koy. Ayrıntı: [NOTICE](NOTICE).
+`data/sherlock_metinleri.txt` bu lisansın dışındadır: Conan Doyle'dan çeviriler içeriyor ve çevirinin kaynağı belgeli değil. Projeyi yeniden yayımlayacaksan onun yerine kendi metinlerini koy. Ayrıntı: [NOTICE](NOTICE).

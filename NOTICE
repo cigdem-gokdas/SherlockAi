@@ -1,6 +1,7 @@
 SherlockAI
 Copyright 2026 Çiğdem Gökdaş
 
-The Apache License 2.0 in LICENSE covers this project except the files
-data/agatha_metinleri.txt and data/sherlock_metinleri.txt. No licence is
-granted for those two texts: the rights in them are not settled.
+The Apache License 2.0 in LICENSE covers this project except the file
+data/sherlock_metinleri.txt. It holds Turkish translations of passages from
+Arthur Conan Doyle, and the origin of the translation is not documented, so
+no licence is granted for that text.

@@ -31,6 +31,6 @@ for name, line, alt, big in (("acilis", "Vaka, yağmurlu bir gecede Kandilli'de 
                              ("zihin", "4. Zihin Odası'nda kanıtları tart.", "Zihin Odası: yapay zekâ yardımcıya kanıtlar arasındaki çelişki soruluyor", 0)):
     save(shot(f"art/shots/{name}.jpg", line, big), name, (860, 582) if big else (424, 293), (440, 312) if big else None, alt)
 save(diagram({"web": ("Tarayıcı", "web/", "person"), "api": ("API", "FastAPI, api.py"), "game": ("Oyun kuralları", "game.py", "main"), "ai": ("Yapay zekâ katmanı", "ai.py", "main"),
-              "rag": ("Bilgi tabanı", "rag.py, 191 parça", "store"), "ol": ("Ollama", "yerel model", "outside"), "ge": ("Gemini", "Google API", "outside"), "off": ("Hazır vaka", "fallback_case.py", "store")},
+              "rag": ("Bilgi tabanı", "rag.py, 185 parça", "store"), "ol": ("Ollama", "yerel model", "outside"), "ge": ("Gemini", "Google API", "outside"), "off": ("Hazır vaka", "fallback_case.py", "store")},
              [("web", "api"), ("api", "game"), ("game", "ai"), ("rag", "ai"), ("ai", "ol", "1. dene"), ("ai", "ge", "2. dene"), ("ai", "off", "olmazsa")]), "akis", (860, 360), (440, 720),
      "Akış: tarayıcı, API ve oyun kurallarından geçen istek yapay zekâ katmanına gelir. Katman bilgi tabanından kısa metinler alır, önce Ollama'yı, sonra Gemini'yi dener, ikisi de yoksa hazır vakayı kullanır.")
