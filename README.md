@@ -142,4 +142,6 @@ Beş test birkaç saniyede biter. Sunucu açıkken API belgesi <http://127.0.0.1
 
 ## Lisans
 
-Bu projenin henüz bir lisansı yok. Kodu kullanmak istersen önce bana sor.
+[Apache 2.0](LICENSE). Kodu kullanabilir, değiştirebilir ve paylaşabilirsin.
+
+`data/agatha_metinleri.txt` ve `data/sherlock_metinleri.txt` bu lisansın dışındadır, çünkü telif durumları netleşmedi. Projeyi yeniden yayımlayacaksan onların yerine kendi metinlerini koy. Ayrıntı: [NOTICE](NOTICE).
