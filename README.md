@@ -1,178 +1,145 @@
-# SherlockAI — Karanlık Dosya
+<picture>
+  <source media="(max-width: 600px)" srcset="art/hero-mobile.svg">
+  <img src="art/hero.svg" width="860" alt="SherlockAI. 1900'lerin başındaki İstanbul'da geçen, yapay zekâ destekli bir dedektif oyunu. Sahne ışığı altında, büyüteciyle bakan şapkalı bir dedektif.">
+</picture>
 
-> Her yalan bir iz bırakır.
+# SherlockAI
 
-SherlockAI, 1900'lerin başındaki İstanbul'da geçen, tamamen Türkçe ve yapay zekâ destekli sinematik bir detektiflik oyunudur. Mekânları ara, fiziksel kanıtları birleştir, şüphelileri sorgula ve tek suçlama hakkınla vakayı çöz.
+Tarayıcıda oynanan Türkçe bir dedektif oyunu. Odaları ararsın, dört şüpheliyi kendi sorularınla sorgularsın ve tek bir suçlama hakkın olur. Vakaları ve cevapları yapay zekâ yazar. Model kurulu değilse oyun, içindeki hazır vakayla yine oynanır.
 
-![SherlockAI — yağmurlu Kandilli köşkü](web/assets/hero.jpg)
+<picture>
+  <source media="(max-width: 600px)" srcset="art/acilis-mobile.svg">
+  <img src="art/acilis.svg" width="860" alt="Oyunun açılış ekranı: yağmurlu gecede bir köşk ve Her yalan bir iz bırakır yazısı">
+</picture>
 
-## Neler var?
+## Nasıl oynanır?
 
-- Dört sorgu odası, dört araştırılabilir mekân ve görsel kanıt masası
-- Katil, gizli bilgi ve çözümü tarayıcıdan saklayan sunucu taraflı oyun durumu
-- Türkçe kaynakları kullanan hafif ve tamamen yerel RAG
-- Pydantic JSON şemasıyla doğrulanan yapay zekâ vakaları
-- Ollama, Gemini API ve yapay zekâsız güvenli kip arasında otomatik geçiş
-- Süre, puan, kanıt ilerlemesi, ilişki ağı ve Zihin Odası
+<img src="art/mekanlar.svg" width="424" alt="Olay yerleri ekranı: Kilitli Çalışma Odası ve Kış Bahçesi"> <img src="art/supheliler.svg" width="424" alt="Şüpheliler ekranı: Leyla Hanım, Cemil Bey, Rauf Efendi ve Sabiha Hanım">
+<img src="art/sorgu.svg" width="424" alt="Sorgu odası: oyuncu Cemil Bey'e cinayet saatinde nerede olduğunu soruyor"> <img src="art/zihin.svg" width="424" alt="Zihin Odası: yapay zekâ yardımcıya kanıtlar arasındaki çelişki soruluyor">
 
-| Şüpheliler | Olay yerleri |
-|---|---|
-| ![Dört şüphelinin dönem portreleri](web/assets/portreler.jpg) | ![Dört araştırılabilir mekân](web/assets/mekanlar.jpg) |
+Hazır olduğunda son suçlamayı yaparsın. Doğru da olsa yanlış da olsa dosya kapanır.
 
-| Kanıt masası | Zihin Odası |
-|---|---|
-| ![Dönemsel kanıt masası](web/assets/kanitlar.jpg) | ![Yapay zekâ dedektif yardımcısı](web/assets/zihin-odasi.jpg) |
+| Ne yaptın? | Puan |
+|---|--:|
+| Bulduğun her kanıt | 80 |
+| Sorguladığın her şüpheli | 45 |
+| Kalan her 6 saniye | 1 |
+| Doğru suçlama | 750 |
 
-Altı ana görsel oyunun karakterleri, mekânları ve renk dünyası için özgün olarak üretildi.
+Yeni vaka açarken temayı, zorluğu (çırak, müfettiş, üstat) ve süreyi (10 ile 90 dakika) sen seçersin.
 
-## Bir kez çalıştırıp arayüzü görmek
+## Çalıştır
 
-Ollama veya API anahtarı gerekmez. Python 3.10+ yeterlidir:
+Hesap, anahtar ya da model olmadan başlar. İki yoldan birini seç.
 
-```bash
-cd /Users/cigdemgokdas/Desktop/SherlockAi
-chmod +x scripts/run_macos.command
-./scripts/run_macos.command
-```
-
-İlk çalıştırmada `.venv` oluşturulur ve küçük Python bağımlılıkları kurulur. Ardından [http://127.0.0.1:8000](http://127.0.0.1:8000) adresini aç. Kapatmak için Terminal'de `Control + C` kullan.
-
-Bu durumda oyun, elde doğrulanmış yerleşik vakayla eksiksiz çalışır. Yapay zekâ yalnızca yeni vaka ve serbest karakter cevapları için gereklidir.
-
-## Yapay zekâ kipleri
-
-Varsayılan `auto` sırası şöyledir:
-
-```mermaid
-flowchart LR
-    A["Yeni istek"] --> B{"Ollama ve model hazır mı?"}
-    B -->|Evet| C["Yerel Ollama"]
-    B -->|Hayır| D{"Gemini anahtarı var mı?"}
-    D -->|Evet| E["Gemini API"]
-    D -->|Hayır| F["Çevrimdışı doğrulanmış vaka"]
-```
-
-`.env.example` dosyasını `.env` olarak kopyalayarak davranışı değiştirebilirsin:
+**Docker ile, tek komut:**
 
 ```bash
-cp .env.example .env
+docker run --rm --platform linux/amd64 -p 127.0.0.1:8000:8000 ghcr.io/cigdem-gokdas/sherlockai
 ```
 
-`AI_PROVIDER` değerleri: `auto`, `ollama`, `gemini`, `offline`.
+Bu paket bilgisayarındaki Ollama'yı kendiliğinden görmez. Yapay zekâ için Python yolunu kullan ya da komuta `-e GEMINI_API_KEY=...` ekle.
 
-### MacBook Air'da Ollama
+**Python 3.10 veya üstü ile:**
 
-Apple Silicon ve 8 GB bir MacBook Air için en rahat başlangıç modeli `qwen3:1.7b`'dir. Yaklaşık 1,4 GB model boyutuyla hızlıdır. Daha iyi anlatı kalitesi için yaklaşık 2,5 GB olan `qwen3:4b` da denenebilir; aynı anda çok uygulama açıksa daha yavaş olabilir.
+```bash
+git clone https://github.com/cigdem-gokdas/SherlockAi.git
+cd SherlockAi
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+python -m sherlock_ai
+```
+
+Sonra iki yolda da tarayıcıda <http://127.0.0.1:8000> adresini aç. Windows'ta `source` satırı yerine `.venv\Scripts\activate` yaz. macOS'ta bütün bu adımları tek komut da yapar: `./scripts/run_macos.command`
+
+## Yapay zekâyı aç
+
+`AI_PROVIDER=auto` iken oyun önce Ollama'yı, sonra Gemini'yi dener. İkisi de yoksa "çevrimdışı güvenli kip" yazar: tek hazır vaka ve hazır cevaplarla oynarsın.
+
+| | Ollama | Gemini | Çevrimdışı |
+|---|---|---|---|
+| Gereken | Ollama ve bir model | [API anahtarı](https://aistudio.google.com/app/apikey) | hiçbir şey |
+| Yeni vaka | var | var | yok |
+| Veri nereye gider? | bilgisayarında kalır | Google'a gider | bilgisayarında kalır |
+
+**Ollama ile:** 8 GB bellekli bir Mac için `qwen3:1.7b` iyi bir başlangıç.
 
 ```bash
 ollama pull qwen3:1.7b
 ```
 
-Ollama'yı açıp SherlockAI'yi yeniden başlat. `.env` içindeki önerilen ayar:
+**Gemini ile:** `.env.example` dosyasını `.env` adıyla kopyala, anahtarını içine yaz. `.env` Git'e eklenmez.
 
-```dotenv
-AI_PROVIDER=auto
-SHERLOCK_MODEL=qwen3:1.7b
-```
+<details>
+<summary><b>Diğer modeller ve bütün ayarlar</b></summary>
 
-Alternatifler:
+| Model | Yaklaşık indirme | Ne zaman? |
+|---|--:|---|
+| `gemma3:1b` | 815 MB | en hafif seçenek |
+| `qwen3:1.7b` | 1,4 GB | varsayılan |
+| `qwen3:4b` | 2,5 GB | daha iyi kurgu, daha yavaş |
+| `gemma3:4b` | 3,3 GB | daha ağır |
 
-| Model | Yaklaşık indirme | Kullanım |
-|---|---:|---|
-| `qwen3:1.7b` | 1,4 GB | 8 GB Air için hızlı öneri |
-| `qwen3:4b` | 2,5 GB | Daha iyi kurgu, biraz daha yavaş |
-| `gemma3:1b` | 815 MB | En hafif seçenek |
-| `gemma3:4b` | 3,3 GB | Daha ağır alternatif |
+| `.env` ayarı | Ne yapar? | Varsayılan |
+|---|---|---|
+| `AI_PROVIDER` | `auto`, `ollama`, `gemini` veya `offline` | `auto` |
+| `SHERLOCK_MODEL` | Ollama'da kullanılacak model | `qwen3:1.7b` |
+| `OLLAMA_HOST` | Ollama'nın adresi | `http://127.0.0.1:11434` |
+| `OLLAMA_TIMEOUT` | vaka üretimi için en uzun bekleme, saniye | `180` |
+| `GEMINI_API_KEY` | Gemini anahtarı | boş |
+| `GEMINI_MODEL` | Gemini modeli | `gemini-3.7-flash` |
 
-Model katalogları: [Qwen 3 etiketleri](https://ollama.com/library/qwen3/tags), [Gemma 3 etiketleri](https://ollama.com/library/gemma3/tags).
+</details>
 
-### Ollama olmadan Gemini API
+## Nasıl çalışır?
 
-Evet, Google AI Studio'dan alınan Gemini API anahtarı iyi bir alternatiftir. Kurulum veya model indirmesi istemez ve küçük bir Air'da daha hızlı yanıt verir; karşılığında istekler Google sunucularına gider ve ücretsiz katmanda güncel kota sınırları uygulanır.
+<picture>
+  <source media="(max-width: 600px)" srcset="art/akis-mobile.svg">
+  <img src="art/akis.svg" width="860" alt="Akış: tarayıcı, API ve oyun kurallarından geçen istek yapay zekâ katmanına gelir. Katman bilgi tabanından kısa metinler alır, önce Ollama'yı, sonra Gemini'yi dener, ikisi de yoksa hazır vakayı kullanır.">
+</picture>
 
-1. [Google AI Studio](https://aistudio.google.com/app/apikey) üzerinden bir anahtar oluştur.
-2. `cp .env.example .env` komutunu çalıştır.
-3. Yalnızca yerel `.env` dosyana şunları ekle:
+- **Katil sunucuda saklı kalır.** Çözüm, son suçlamadan önce tarayıcıya gönderilmez.
+- **Modelin yazdığı vaka denetlenir.** Dört şüpheli, tek katil, dört mekân ve 6 ile 10 arası kanıt yoksa model bir kez düzeltmeye çalışır. Yine olmazsa hazır vaka açılır.
+- **Bilgi tabanı yereldir.** `data/` içindeki metinler 191 parçaya bölünür, soruya en yakın dördü modele verilir. Yeni bir `.txt` eklemek için dosyayı oraya koyup oyunu yeniden başlat.
 
-```dotenv
-AI_PROVIDER=gemini
-GEMINI_API_KEY=buraya_kendi_anahtarin
-GEMINI_MODEL=gemini-3.7-flash
-```
+## Teknolojiler
 
-`.env` Git tarafından yok sayılır; anahtarı kaynak koda, ekran görüntüsüne veya GitHub'a koyma. Ücretsiz katmanda gönderilen veriler için Google'ın güncel veri kullanım koşullarını kontrol et; SherlockAI yalnızca kurgusal oyun verisi gönderecek şekilde tasarlanmıştır. Resmî belgeler: [API anahtarı kurulumu](https://ai.google.dev/gemini-api/docs/api-key), [fiyat ve ücretsiz katman](https://ai.google.dev/gemini-api/docs/pricing).
+| Bölüm | Teknoloji | Burada ne yapıyor? |
+|---|---|---|
+| Sunucu | Python, FastAPI, Uvicorn | oyun oturumları, kurallar ve API |
+| Veri denetimi | Pydantic | modelin yazdığı vakayı şemaya göre doğrular |
+| Yapay zekâ | Ollama, Gemini API, HTTPX | vaka, şüpheli cevapları ve Zihin Odası |
+| Arama | kendi BM25 benzeri aramamız | Türkçe ekleri sadeleştirip ilgili metni bulur |
+| Arayüz | HTML, CSS, JavaScript | çerçevesiz, derleme adımı yok |
+| Kalite | unittest, Ruff, GitHub Actions | her push'ta test ve kod denetimi |
+| Paket | Docker, GitHub Container Registry | oyunu tek komutla açılan bir pakete koyar |
 
-## RAG yaklaşımı
+| Klasör | İçinde ne var? |
+|---|---|
+| `src/sherlock_ai/` | sunucu, oyun kuralları, yapay zekâ ve arama |
+| `web/` | arayüz ve görseller |
+| `data/` | bilgi tabanının metinleri |
+| `tests/` | uçtan uca ve sağlayıcı testleri |
+| `archive/v1-cli/` | oyunun ilk komut satırı sürümü |
 
-Kaynak veri küçük olduğu için fine-tuning yerine şeffaf ve hafif bir RAG katmanı kullanılır:
-
-1. `data/` altındaki UTF-8 metinler bindirmeli parçalara ayrılır.
-2. Türkçe durak sözcükleri ve hafif ek gövdeleme uygulanır.
-3. Parçalar BM25 benzeri bir puanla sıralanır.
-4. Yalnızca ilgili kısa bağlam modele verilir.
-5. Üretilen vaka JSON şeması ve Pydantic ile doğrulanır.
-
-Yeni bir `.txt` dosyasını `data/` klasörüne ekleyip uygulamayı yeniden başlatmak yeterlidir. Veri katmanını denetlemek için:
+## Geliştir
 
 ```bash
-source .venv/bin/activate
+python -m pip install ".[dev]"
+python -m ruff check src tests scripts
+python -m unittest discover -s tests
 python scripts/check_rag.py
 ```
 
-## Proje yapısı
+Beş test birkaç saniyede biter. Sunucu açıkken API belgesi <http://127.0.0.1:8000/gelistirici> adresinde. 8000 doluysa: `uvicorn sherlock_ai.api:app --port 8010`
 
-```text
-SherlockAi/
-├── .github/workflows/ci.yml  # GitHub Actions kalite kapısı
-├── archive/v1-cli/         # İlk komut satırı sürümü
-├── data/                   # Türkçe RAG kaynakları
-├── scripts/
-│   ├── check_rag.py        # Veri ve arama denetimi
-│   └── run_macos.command  # macOS başlatıcısı
-├── src/sherlock_ai/
-│   ├── __main__.py        # Komut satırı girişi
-│   ├── ai.py              # Ollama/Gemini sağlayıcıları
-│   ├── api.py             # FastAPI uçları
-│   ├── fallback_case.py   # Doğrulanmış çevrimdışı vaka
-│   ├── game.py            # Oyun oturumları ve kurallar
-│   ├── rag.py             # Türkçe bilgi getirme
-│   └── schemas.py         # Veri sözleşmeleri
-├── tests/                  # Uçtan uca ve sağlayıcı testleri
-├── web/                    # Arayüz, etkileşimler ve görseller
-└── pyproject.toml          # Paket ve araç yapılandırması
-```
+## Sınırlar
 
-## Geliştirme ve doğrulama
+- Oyunlar bellekte tutulur. Sunucu kapanınca açık dosyalar kaybolur.
+- Çevrimdışı kipte tek vaka vardır ve şüpheliler hazır cevaplar verir.
+- Vakanın kalitesi seçtiğin modele bağlıdır.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install ".[dev]"
-python -m ruff check src tests scripts
-python -m unittest discover -s tests -v
-```
+## Lisans
 
-Sunucuyu geliştirici kipinde başlatmak için:
-
-```bash
-uvicorn sherlock_ai.api:app --reload
-```
-
-API belgesi sunucu açıkken [http://127.0.0.1:8000/gelistirici](http://127.0.0.1:8000/gelistirici) adresindedir.
-
-## Güvenlik notları
-
-- Katil ve çözüm bilgisi son suçlamadan önce istemciye gönderilmez.
-- Model çıktısı doğrulanmadan oyun durumuna alınmaz.
-- API anahtarı yalnızca sunucuda okunur ve API yanıtlarına eklenmez.
-- Model veya ağ kullanılamazsa oyun otomatik olarak yerleşik vakaya döner.
-
-## Sorun giderme
-
-**“Çevrimdışı güvenli kip” yazıyor:** Bu bir hata değildir. Ollama modeli veya Gemini anahtarı bulunmadığında yerleşik vaka kullanılır.
-
-**8000 bağlantı noktası dolu:** `uvicorn sherlock_ai.api:app --port 8010` komutunu kullan.
-
-**Ollama modeli algılanmıyor:** `ollama list` ile model adını kontrol et ve aynı adı `.env` içindeki `SHERLOCK_MODEL` değerine yaz.
-
-**Gemini yanıt vermiyor:** Anahtarın etkinliğini, ücretsiz kotayı ve `GEMINI_MODEL` adını Google AI Studio'dan kontrol et. Uygulama bu durumda da çökmez; yerleşik vakaya geçer.
+Bu projenin henüz bir lisansı yok. Kodu kullanmak istersen önce bana sor.
